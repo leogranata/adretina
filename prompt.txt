@@ -1,0 +1,59 @@
+Analizá este anuncio político brasileño y devolvé únicamente un objeto JSON.
+
+Se te entrega el video del anuncio y, cuando está disponible, el texto
+(copy) que lo acompaña en la publicación. Ambos forman parte del mismo
+anuncio: analizalos en conjunto.
+
+Reglas generales:
+- Si un atributo no aplica o no hay evidencia suficiente, devolvé el
+  array vacío o null. No inventes ni completes por inercia.
+- Basate solo en lo que está en el video o en el copy. No uses
+  conocimiento externo sobre las personas mencionadas.
+
+Campos:
+
+tema_principal: string. El asunto central del anuncio, en una frase corta.
+
+temas_secundarios: array de strings. Otros asuntos tratados.
+
+promesas_concretas: array de strings. Compromisos futuros, verificables
+y específicos (una acción concreta, una cifra, una obra, una ley
+determinada). No incluyas logros ya realizados.
+
+promesas_abstractas: array de strings. Compromisos futuros de valor
+o intención, sin acción verificable.
+
+logros_reivindicados: array de strings. Acciones o resultados que el
+anunciante presenta como YA realizados. Este campo es distinto de las
+promesas: aquí va el pasado, allá el futuro.
+
+critica_a_actor: boolean. True si el anuncio critica a un actor
+identificable, aunque no se lo nombre: una persona, un partido, una
+gestión, un gobierno actual o anterior, una institución. False solo si
+no hay crítica a ningún actor.
+
+actores_criticados: array de strings. Quiénes son, tal como aparecen
+en el anuncio.
+
+voces: array de strings. Quiénes hablan efectivamente en el video.
+Valores permitidos: "candidato", "ciudadano", "experto", "periodista",
+"voz_en_off", "figura_publica", "otro". Puede haber varios. No confundas
+con el anunciante: el que paga el anuncio puede no aparecer.
+
+endosos: array de strings. Personas o entidades que aparecen respaldando
+al anunciante.
+
+origen_material: string. Uno de:
+  "original" - producido por el anunciante
+  "apropiado" - clip de TV, noticia, discurso u otro material de terceros
+  "mixto"
+
+formato: string. Uno de:
+  "monologo_a_camara", "entrevista", "reportaje", "spot_producido",
+  "clip_tv", "testimonio_terceros", "selfie", "otro"
+
+ambito_territorial: string. El alcance geográfico al que apela el
+anuncio: nacional, estadual (indicar cuál), municipal (indicar cuál),
+o null si no hay indicio.
+
+Devolvé solo el JSON, sin explicación ni markdown.

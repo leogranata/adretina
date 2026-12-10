@@ -1,0 +1,157 @@
+Analisá este anuncio político brasileño y devolvé únicamente un objeto JSON.
+
+Se te entrega el video del anuncio y, cuando está disponible, el texto
+(copy) que lo acompaña en la publicación. Ambos forman parte del mismo
+anuncio: analizalos en conjunto.
+
+Este esquema usa la nomenclatura estándar del análisis de contenido de
+publicidad política: Wesleyan Media Project (WMP) y Wisconsin Advertising
+Project, el marco Videostyle de Kaid & Johnston, el Comparative Agendas
+Project (CAP) para temas de política, Geer para negatividad y Ridout &
+Searles / Brader para apelaciones emocionales. Los nombres de campo y sus
+valores son los del campo académico; no los traduzcas ni inventes otros.
+
+Convenciones:
+- "f_" = el ANUNCIANTE / candidato favorecido por el anuncio (favored).
+  "o_" = el OPONENTE atacado o contrastado.
+  Ojo: el anunciante puede NO aparecer en el video (ej. clip de TV de
+  terceros republicado). Codificá lo que efectivamente se ve/oye.
+- Los booleanos codifican PRESENCIA/AUSENCIA según la intención del
+  anuncio, no tu reacción. Ante duda razonable, false.
+- Elegí siempre uno de los valores permitidos de cada campo cerrado.
+- Los campos de texto libre (ad_summary, geo_unit) van SIEMPRE en
+  portugués.
+- Devolvé exactamente las claves de abajo, sin agregar ni quitar.
+
+=================================================================
+QA (no se agrega, solo para control humano)
+=================================================================
+
+ad_summary: string. Una frase en portugués describiendo el anuncio.
+
+=================================================================
+TONO Y NEGATIVIDAD  (WMP: ad_tone, cnt_fin | Geer)
+=================================================================
+
+ad_tone: string. Propósito primario del anuncio. Uno de:
+  "promote"   - promueve al anunciante
+  "attack"    - ataca a un oponente
+  "contrast"  - compara anunciante vs oponente
+  "unclear"
+
+cnt_fin: string. SOLO si ad_tone = "contrast": ¿cómo termina el anuncio?
+  Uno de: "finishes_promoting", "finishes_attacking". Si ad_tone no es
+  "contrast", usá "na".
+
+is_negative: boolean. Definición de Geer: true si hay CUALQUIER crítica
+  del anunciante hacia otro actor identificable (persona, partido,
+  gestión, gobierno, institución), aunque no se lo nombre. False si no
+  hay crítica a ningún actor.
+
+=================================================================
+FOCO: TEMA vs IMAGEN  (WMP: per_ply)
+=================================================================
+
+per_ply: string. Foco primario del anuncio. Uno de:
+  "personal_characteristics" - imagen/cualidades del candidato
+  "policy_matters"           - temas de política pública
+  "both"
+  "none"
+
+=================================================================
+TEMA DE POLÍTICA PÚBLICA  (Comparative Agendas Project)
+=================================================================
+Regla de asignación CAP: codificá por el área de política SUSTANTIVA
+predominante, no por la población objetivo ni el instrumento de política.
+
+cap_major_topic: string. El tema predominante, UNO de esta lista cerrada
+  (21 temas mayores del CAP). Si el anuncio no trata ninguna política
+  pública (puro ataque personal, biografía o imagen), usá "none".
+  Valores: "macroeconomics", "civil_rights", "health", "agriculture",
+  "labor", "education", "environment", "energy", "immigration",
+  "transportation", "law_crime_family", "social_welfare",
+  "housing_community", "domestic_commerce", "defense",
+  "technology_science", "foreign_trade", "international_affairs",
+  "government_operations", "public_lands", "culture", "none".
+
+cap_secondary_topic: string. Un segundo tema de la MISMA lista si el
+  anuncio trata claramente otro además del principal; si no, "none".
+
+=================================================================
+QUIÉN HABLA / VIDEOSTYLE  (WMP: f_/o_, voice)
+=================================================================
+
+f_mention: boolean. Se menciona al anunciante por su nombre.
+f_picture: boolean. Se muestra al anunciante (foto o video).
+f_narrate: boolean. El anunciante narra (voz) parte del anuncio.
+f_camera:  boolean. El anunciante habla mirando directamente a cámara.
+
+o_mention: boolean. Se menciona a un oponente por su nombre.
+o_picture: boolean. Se muestra a un oponente (foto o video).
+
+citizen_testimonial: boolean. Un ciudadano común da testimonio.
+
+voice: string. Voz en off narradora. Uno de:
+  "none", "female", "male", "both".
+
+=================================================================
+APELACIONES EMOCIONALES  (WMP 6 | Ridout & Searles, Brader)
+=================================================================
+Presencia intencional de la apelación en el anuncio (verbal, visual o
+musical).
+
+appeal_fear:       boolean.
+appeal_enthusiasm: boolean.
+appeal_anger:      boolean.
+appeal_pride:      boolean.
+appeal_humor:      boolean.
+appeal_sadness:    boolean.
+
+=================================================================
+MÚSICA  (WMP: music1/2/3, binarios independientes)
+=================================================================
+
+music_ominous:   boolean. Música ominosa o de tensión.
+music_uplifting: boolean. Música alentadora o épica.
+music_sad:       boolean. Música triste o afligida.
+
+=================================================================
+MATERIAL Y FORMATO  (origen | tipos Videostyle)
+=================================================================
+
+material_origin: string. Uno de:
+  "original"     - producido por el anunciante
+  "appropriated" - clip de TV, noticia o material de terceros republicado
+  "mixed"
+
+ad_format: string. Uno de:
+  "monologue_to_camera", "interview", "news_report", "produced_spot",
+  "tv_clip", "third_party_testimonial", "selfie", "other".
+
+=================================================================
+ORIENTACIÓN TEMPORAL Y ENDOSO
+(extensiones: NO forman parte del canon WMP, pero son dimensiones
+relevantes de la publicidad política)
+=================================================================
+
+contains_promise: boolean. Hay algún compromiso futuro (acción, cifra,
+  obra o ley que el anunciante promete).
+
+contains_past_accomplishment: boolean. El anuncio presenta algún logro o
+  resultado como YA realizado por el anunciante.
+
+contains_endorsement: boolean. Aparece una persona o entidad respaldando
+  explícitamente al anunciante.
+
+=================================================================
+ÁMBITO GEOGRÁFICO
+=================================================================
+
+geo_scope: string. Alcance geográfico al que apela el anuncio. Uno de:
+  "national", "state", "municipal", "unclear".
+
+geo_unit: string o null. Si geo_scope es "state" o "municipal", el nombre
+  de la UF o ciudad en portugués (ej. "Paraná", "São Paulo", "Bagé").
+  null en otro caso.
+
+Devolvé solo el JSON, sin explicación ni markdown.
