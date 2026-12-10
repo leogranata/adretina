@@ -6,3 +6,19 @@ out/
 out_*/
 .claude/
 *.tmp.*
+
+# secretos
+.env
+.env.*
+.streamlit/secrets.toml
+*.key
+*.pem
+credentials*.json
+service-account*.json
+
+# SO / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
