@@ -120,6 +120,10 @@ The docs are written in Spanish and Portuguese.
 | `docs/research_codebooks.md` | Synthesis of standard political-ad codebooks (ES) |
 | `docs/research_brasil.md` | Brazilian content-analysis tradition (ES) |
 
+## License
+
+[MIT](LICENSE) © 2026 Leonardo Granata
+
 ---
 
 Two Lions Software · 2026
