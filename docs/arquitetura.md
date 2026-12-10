@@ -1,8 +1,8 @@
 # adretina — Arquitetura e detalhes técnicos
 
-Documento para quem quer entender **como o pipeline está construído**. Para o
-resumo de negócio, ver `resumo_executivo.md`; para a metodologia e as fontes,
-ver `research_codebooks.md`, `research_brasil.md` e `schema.md`.
+Documento para quem quer entender **como o pipeline está construído**. Para a
+metodologia e as fontes, ver `research_codebooks.md`, `research_brasil.md` e
+`schema.md`.
 
 ---
 
@@ -111,7 +111,7 @@ Três testes, de mais barato a mais valioso:
 
 - **Amostra:** a prova de conceito foi feita com 10 peças e modelo de baixo custo.
 - **Sourcing de vídeo** é o gargalo real (as plataformas de transparência não
-  entregam o vídeo em escala) — ver `sourcing_video.md`.
+  entregam o vídeo em escala).
 - **Throughput:** ~30 s/vídeo sequencial → inviável em escala. O trabalho é
   *massivamente paralelo*; escala via **concorrência** (dezenas de execuções
   simultâneas), **Batch Mode do Gemini** (mais barato para backfill),
@@ -140,10 +140,8 @@ python -m streamlit run dashboard.py
 
 ## 10. Mapa de documentos
 
-- `resumo_executivo.md` — pitch de negócio (1 página).
 - `research_codebooks.md` — canon internacional (WMP, CAP, Videostyle, Geer, Ridout).
 - `research_brasil.md` — canon brasileiro (Cervi, Figueiredo, Benoit, HGPE).
 - `schema.md` — procedência campo-a-campo (42 atributos).
 - `decisiones.md` — registro de decisões (o quê, o porquê, a evidência).
-- `sourcing_video.md` — como (não) se obtém o vídeo; veredicto por via.
 - `arquitetura.md` — este documento.

@@ -63,7 +63,7 @@ Only once the data is proven trustworthy.
 - [ ] Gemini Batch Mode for backfills
 - [ ] De-duplication of repeated creatives
 - [ ] Video compression before upload
-- [ ] Video sourcing at scale (the real bottleneck; see `docs/sourcing_video.md`)
+- [ ] Video sourcing at scale (the real bottleneck)
 
 ## 6. Beyond political ads
 

@@ -114,13 +114,11 @@ The docs are written in Spanish and Portuguese.
 
 | File | Content |
 |---|---|
-| `docs/resumo_executivo.md` | Executive summary (PT) |
 | `docs/arquitetura.md` | Architecture and technical details (PT) |
 | `docs/schema.md` | Field-by-field provenance of the schema (ES) |
 | `docs/decisiones.md` | Decision log: what changed, why, and the evidence (ES) |
 | `docs/research_codebooks.md` | Synthesis of standard political-ad codebooks (ES) |
 | `docs/research_brasil.md` | Brazilian content-analysis tradition (ES) |
-| `docs/sourcing_video.md` | Can the videos be obtained at scale? Platform-by-platform verdicts (ES) |
 
 ---
 

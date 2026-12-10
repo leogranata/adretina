@@ -20,3 +20,6 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# documentos privados (estrategia comercial): fuera de git
+private/
