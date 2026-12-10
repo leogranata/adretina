@@ -1,0 +1,35 @@
+{
+  "_video": "Recording 2026-08-02 004624.mp4",
+  "_prompt": "prompt.txt",
+  "_modelo": "gemini-flash-latest",
+  "_con_copy": false,
+  "_fecha": "2026-08-02T01:46:59",
+  "extraccion": {
+    "tema_principal": "Defesa de Jair Bolsonaro e contestação da utilização de pesquisas para fundamentar prisões",
+    "temas_secundarios": [
+      "Pesquisas de opinião pública",
+      "Acusações de tentativa de golpe de Estado",
+      "Eleições presidenciais"
+    ],
+    "promesas_concretas": [],
+    "promesas_abstractas": [
+      "Reverter o cenário de condenação de Jair Bolsonaro"
+    ],
+    "logros_reivindicados": [
+      "Conversou e prestou apoio às mulheres presas após os atos de 8 de janeiro no presídio Colméia"
+    ],
+    "critica_a_actor": true,
+    "actores_criticados": [
+      "Processo judicial contra Jair Bolsonaro",
+      "Uso de pesquisas de opinião para respaldar decisões judiciais"
+    ],
+    "voces": [
+      "periodista",
+      "candidato"
+    ],
+    "endosos": [],
+    "origen_material": "apropiado",
+    "formato": "clip_tv",
+    "ambito_territorial": "nacional"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "_video": "Recording 2026-08-02 010316.mp4",
+  "_prompt": "prompt.txt",
+  "_modelo": "gemini-flash-latest",
+  "_con_copy": false,
+  "_fecha": "2026-08-02T01:48:02",
+  "extraccion": {
+    "tema_principal": "Apresentação e endosso da pré-candidatura de Tatiane Costa a deputada federal por Flávio Bolsonaro",
+    "temas_secundarios": [
+      "Atuação política como vereadora em Sorocaba",
+      "Crítica à oposição/esquerda",
+      "Participação feminina na política",
+      "Propostas para a cultura"
+    ],
+    "promesas_concretas": [],
+    "promesas_abstractas": [
+      "Construir propostas para a cultura em todo o Brasil",
+      "Formar uma base forte com mulheres de coragem e competência"
+    ],
+    "logros_reivindicados": [
+      "Trabalho realizado como vereadora em Sorocaba",
+      "Atuação combativa na câmara municipal"
+    ],
+    "critica_a_actor": true,
+    "actores_criticados": [
+      "A esquerda"
+    ],
+    "voces": [
+      "candidato",
+      "figura_publica"
+    ],
+    "endosos": [
+      "Flávio Bolsonaro"
+    ],
+    "origen_material": "original",
+    "formato": "monologo_a_camara",
+    "ambito_territorial": "estadual (São Paulo)"
+  }
+}

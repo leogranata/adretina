@@ -1,0 +1,31 @@
+{
+  "_video": "Recording 2026-08-02 002609.mp4",
+  "_prompt": "prompt.txt",
+  "_modelo": "gemini-flash-latest",
+  "_con_copy": false,
+  "_fecha": "2026-08-02T01:46:08",
+  "extraccion": {
+    "tema_principal": "Precariedade e descaso na saúde pública no SPA Policlínica Danilo Corrêa",
+    "temas_secundarios": [
+      "Demora e falta de atendimento médico",
+      "Salários atrasados de funcionários terceirizados",
+      "Problemas de infraestrutura em unidade de saúde"
+    ],
+    "promesas_concretas": [],
+    "promesas_abstractas": [],
+    "logros_reivindicados": [],
+    "critica_a_actor": true,
+    "actores_criticados": [
+      "Governo público",
+      "Gestão da saúde pública"
+    ],
+    "voces": [
+      "candidato",
+      "ciudadano"
+    ],
+    "endosos": [],
+    "origen_material": "original",
+    "formato": "reportaje",
+    "ambito_territorial": null
+  }
+}

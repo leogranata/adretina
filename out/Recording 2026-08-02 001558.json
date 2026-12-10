@@ -1,0 +1,30 @@
+{
+  "_video": "Recording 2026-08-02 001558.mp4",
+  "_prompt": "prompt.txt",
+  "_modelo": "gemini-flash-latest",
+  "_con_copy": false,
+  "_fecha": "2026-08-02T01:45:42",
+  "extraccion": {
+    "tema_principal": "Segurança pública e combate à impunidade",
+    "temas_secundarios": [
+      "Aprovação de leis penais",
+      "Julgamento de crimes hediondos",
+      "Punição para crimes de trânsito sob efeito de álcool"
+    ],
+    "promesas_concretas": [],
+    "promesas_abstractas": [],
+    "logros_reivindicados": [
+      "Aprovação da Lei 13.285/2016 que prioriza o julgamento de crimes hediondos",
+      "Aprovação da Lei 13.546/2017 que estabelece pena de prisão para motoristas embriagados que provocarem morte"
+    ],
+    "critica_a_actor": false,
+    "actores_criticados": [],
+    "voces": [
+      "candidato"
+    ],
+    "endosos": [],
+    "origen_material": "mixto",
+    "formato": "monologo_a_camara",
+    "ambito_territorial": "nacional"
+  }
+}

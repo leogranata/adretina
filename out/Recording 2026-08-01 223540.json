@@ -1,0 +1,36 @@
+{
+  "_video": "Recording 2026-08-01 223540.mp4",
+  "_prompt": "prompt.txt",
+  "_modelo": "gemini-flash-latest",
+  "_con_copy": false,
+  "_fecha": "2026-08-02T01:44:57",
+  "extraccion": {
+    "tema_principal": "Apoio e governabilidade ao governo de Tarcísio de Freitas no Estado de São Paulo",
+    "temas_secundarios": [
+      "Aprovação de projetos na Assembleia Legislativa de São Paulo (Alesp)",
+      "Trajetória e experiência de André do Prado",
+      "Aprovação popular do governo Tarcísio de Freitas"
+    ],
+    "promesas_concretas": [
+      "Cumprir os 8 anos de mandato como senador se for eleito"
+    ],
+    "promesas_abstractas": [],
+    "logros_reivindicados": [
+      "Aprovação de pautas e projetos nas áreas de educação, saúde, infraestrutura e saneamento básico na Alesp",
+      "Garantia de governabilidade ao governador Tarcísio de Freitas",
+      "Contribuição para o alcance de 60% de aprovação do governo estadual"
+    ],
+    "critica_a_actor": false,
+    "actores_criticados": [],
+    "voces": [
+      "candidato"
+    ],
+    "endosos": [
+      "Bolsonaro",
+      "Tarcísio de Freitas"
+    ],
+    "origen_material": "apropiado",
+    "formato": "clip_tv",
+    "ambito_territorial": "São Paulo"
+  }
+}

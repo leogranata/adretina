@@ -1,0 +1,38 @@
+{
+  "_video": "Recording 2026-08-01 215059.mp4",
+  "_prompt": "prompt.txt",
+  "_modelo": "gemini-flash-latest",
+  "_con_copy": false,
+  "_fecha": "2026-08-02T01:44:27",
+  "extraccion": {
+    "tema_principal": "Reivindicación de la innovación tecnológica, industrial y de salud pública en Brasil",
+    "temas_secundarios": [
+      "Biocombustibles y soberanía energética",
+      "Industria aeronáutica y defensa nacional",
+      "Vacunación y salud pública (Zé Gotinha)"
+    ],
+    "promesas_concretas": [],
+    "promesas_abstractas": [
+      "Producir cazas supersónicos en Brasil para exportar a otros países"
+    ],
+    "logros_reivindicados": [
+      "Creación del programa de biodiesel en 2003",
+      "Demostración en Alemania de que el biocombustible brasileño emite 67% menos gases de efecto invernadero",
+      "Producción del primer caza supersónico en Brasil",
+      "Retorno del personaje Zé Gotinha y recuperación de las campañas de vacunación"
+    ],
+    "critica_a_actor": true,
+    "actores_criticados": [
+      "Gobierno anterior",
+      "Sectores antivacunas"
+    ],
+    "voces": [
+      "candidato",
+      "outro"
+    ],
+    "endosos": [],
+    "origen_material": "original",
+    "formato": "entrevista",
+    "ambito_territorial": "nacional"
+  }
+}

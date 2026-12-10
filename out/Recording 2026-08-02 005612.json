@@ -1,0 +1,41 @@
+{
+  "_video": "Recording 2026-08-02 005612.mp4",
+  "_prompt": "prompt.txt",
+  "_modelo": "gemini-flash-latest",
+  "_con_copy": false,
+  "_fecha": "2026-08-02T01:47:38",
+  "extraccion": {
+    "tema_principal": "Histórico de apoio e lealdade a Jair Bolsonaro e defesa do movimento conservador no Brasil",
+    "temas_secundarios": [
+      "Crítica a Geraldo Alckmin e à elite política",
+      "Crítica ao Partido dos Trabalhadores (PT) e ao governo Dilma",
+      "Denúncia de políticos oportunistas e traidores"
+    ],
+    "promesas_concretas": [],
+    "promesas_abstractas": [
+      "Continuar a luta ao lado do conservadorismo e da direita brasileira"
+    ],
+    "logros_reivindicados": [
+      "Renúncia ao cargo no partido Democrats para apoiar a candidatura de Jair Bolsonaro"
+    ],
+    "critica_a_actor": true,
+    "actores_criticados": [
+      "Elite política brasileira",
+      "Geraldo Alckmin",
+      "Lula",
+      "Partido dos Trabalhadores (PT)",
+      "Governo Dilma",
+      "Políticos oportunistas e traidores"
+    ],
+    "voces": [
+      "candidato",
+      "figura_publica"
+    ],
+    "endosos": [
+      "Jair Bolsonaro"
+    ],
+    "origen_material": "mixto",
+    "formato": "monologo_a_camara",
+    "ambito_territorial": "nacional"
+  }
+}

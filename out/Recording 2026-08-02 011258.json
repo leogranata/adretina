@@ -1,0 +1,30 @@
+{
+  "_video": "Recording 2026-08-02 011258.mp4",
+  "_prompt": "prompt.txt",
+  "_modelo": "gemini-flash-latest",
+  "_con_copy": false,
+  "_fecha": "2026-08-02T01:48:36",
+  "extraccion": {
+    "tema_principal": "Redução da maioridade penal no Brasil",
+    "temas_secundarios": [
+      "Inércia do Congresso Nacional sobre PECs de segurança",
+      "Segurança pública e impunidade de menores",
+      "Exemplo de punição rigorosa e efeito ostensivo"
+    ],
+    "promesas_concretas": [],
+    "promesas_abstractas": [],
+    "logros_reivindicados": [],
+    "critica_a_actor": true,
+    "actores_criticados": [
+      "Congresso Nacional",
+      "Parlamentares"
+    ],
+    "voces": [
+      "periodista"
+    ],
+    "endosos": [],
+    "origen_material": "mixto",
+    "formato": "clip_tv",
+    "ambito_territorial": "Nacional"
+  }
+}

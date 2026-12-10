@@ -1,0 +1,29 @@
+{
+  "_video": "Recording 2026-08-02 000704.mp4",
+  "_prompt": "prompt.txt",
+  "_modelo": "gemini-flash-latest",
+  "_con_copy": false,
+  "_fecha": "2026-08-02T01:45:13",
+  "extraccion": {
+    "tema_principal": "Insegurança e aumento de mortes nas rodovias do Paraná após a implementação do novo modelo de pedágio",
+    "temas_secundarios": [
+      "Acidentes nas rodovias federais",
+      "Dados da Polícia Rodoviária Federal",
+      "Gestão das concessionárias de pedágio no Paraná"
+    ],
+    "promesas_concretas": [],
+    "promesas_abstractas": [],
+    "logros_reivindicados": [],
+    "critica_a_actor": true,
+    "actores_criticados": [
+      "Modelo/Gestão do novo pedágio do Paraná"
+    ],
+    "voces": [
+      "candidato"
+    ],
+    "endosos": [],
+    "origen_material": "mixto",
+    "formato": "monologo_a_camara",
+    "ambito_territorial": "estadual (Paraná)"
+  }
+}
