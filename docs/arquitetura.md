@@ -2,7 +2,7 @@
 
 Documento para quem quer entender **como o pipeline está construído**. Para o
 resumo de negócio, ver `resumo_executivo.md`; para a metodologia e as fontes,
-ver `research_codebooks.md`, `research_brasil.md` e `schema_v3.md`.
+ver `research_codebooks.md`, `research_brasil.md` e `schema.md`.
 
 ---
 
@@ -23,14 +23,14 @@ videos/
         │
         ▼
 run.py ──► Gemini Files API (upload do vídeo) ──► aguarda processamento
-        └► generate_content(  vídeo + prompt_v4.txt,
+        └► generate_content(  vídeo + prompt.txt,
                               model = gemini-flash-latest,
                               temperature = 0,
                               response_mime_type = application/json,
                               response_schema = Extracao (schema.py) )
         │
         ▼
-out_v4/
+out/
   2429440537465806.json       { _video, _prompt, _modelo, _fecha,
                                 extraccion: { ...42 atributos... } }
         │
@@ -46,7 +46,7 @@ depois com metadados externos (gasto, impressões, quem pagou).
 
 | Arquivo | Função |
 |---|---|
-| `prompt_v4.txt` | Instruções + **significado** de cada um dos 42 campos e seus valores permitidos. É onde vive a semântica. |
+| `prompt.txt` | Instruções + **significado** de cada um dos 42 campos e seus valores permitidos. É onde vive a semântica. |
 | `schema.py` | Modelo Pydantic `Extracao` — o **contrato de forma** (nomes, tipos, enums). Passado como `response_schema`. |
 | `run.py` | Orquestrador: upload → inferência → escrita do JSON. Pula os já processados (resumável); `--force` reprocessa. |
 | `resumen.py` | Análise de **discriminação** por campo (offline, não usa API). |
@@ -82,7 +82,7 @@ fechados são reprodutíveis e agregáveis (§7). Ancorado em codebooks reconhec
   Benoit (função aclamação/ataque/defesa), delegação a *surrogates* no HGPE.
 
 Cada campo é marcado como **canônico**, **adaptação** ou **hipótese a validar**.
-Procedência campo-a-campo em `schema_v3.md`. `schema.py` e `prompt_v4.txt` devem
+Procedência campo-a-campo em `schema.md`. `schema.py` e `prompt.txt` devem
 ser mantidos alinhados manualmente.
 
 ## 6. Garantias de qualidade de dados
@@ -125,12 +125,12 @@ Três testes, de mais barato a mais valioso:
 pip install google-genai
 export GEMINI_API_KEY=...          # de aistudio.google.com/apikey
 
-# extração dos vídeos em videos/ -> out_v4/
-python run.py --prompt prompt_v4.txt --out out_v4
-python run.py --prompt prompt_v4.txt --out out_v4 --force   # reprocessa tudo
+# extração dos vídeos em videos/ -> out/
+python run.py
+python run.py --force    # reprocessa tudo
 
 # análise
-python resumen.py out_v4                                    # discriminação
+python resumen.py out                                       # discriminação
 python consistencia.py --n 5 --videos <pasta>               # reprodutibilidade
 
 # painel
@@ -143,7 +143,7 @@ python -m streamlit run dashboard.py
 - `resumo_executivo.md` — pitch de negócio (1 página).
 - `research_codebooks.md` — canon internacional (WMP, CAP, Videostyle, Geer, Ridout).
 - `research_brasil.md` — canon brasileiro (Cervi, Figueiredo, Benoit, HGPE).
-- `schema_v3.md` — procedência campo-a-campo (42 atributos, v3 + adições v4).
+- `schema.md` — procedência campo-a-campo (42 atributos).
 - `decisiones.md` — registro de decisões (o quê, o porquê, a evidência).
 - `sourcing_video.md` — como (não) se obtém o vídeo; veredicto por via.
 - `arquitetura.md` — este documento.

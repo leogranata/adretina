@@ -7,9 +7,14 @@ entrada, no se reescribe la historia.
 
 Formato: fecha · decisión · motivo · evidencia/fuente.
 
+> **Nota sobre nombres de archivo:** las entradas son históricas y mencionan las
+> versiones intermedias (`prompt_v3.txt`, `prompt_v4.txt`, `out_v4/`, etc.). En el
+> repo solo queda la versión final: `prompt.txt`, `schema.py`, `out/` y
+> `docs/schema.md`. Las versiones anteriores están en el historial de git.
+
 Documentos relacionados:
 - `docs/research_codebooks.md` — canon internacional (WMP/CAP/Videostyle/Geer/Ridout).
-- `docs/schema_v3.md` — procedencia campo por campo del schema actual.
+- `docs/schema.md` — procedencia campo por campo del schema actual.
 
 ---
 

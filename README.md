@@ -22,26 +22,24 @@ tested.
 
 > **Status:** proof of concept. It was tested on 10 Brazilian political ads with a low-cost model
 > (`gemini-flash-latest`). Closed fields (enums and booleans) were **~90%+ stable** across
-> repeated runs. Free-text fields were not stable, so the schema was redesigned to use closed
-> fields only.
+> repeated runs, which is why the schema uses closed fields only (plus one free-text summary for
+> human QA).
 
 ## What's in the repo
 
 ```
 run.py                 # extraction pipeline: videos/ -> JSON per video
-schema.py              # Pydantic schema (v4) passed to Gemini as response_schema
-prompt_v4.txt          # current prompt: meaning and rules for every field
-prompt.txt, prompt_v3.txt   # earlier prompt versions, kept for the record
+schema.py              # Pydantic schema passed to Gemini as response_schema (the output's shape)
+prompt.txt             # the prompt: meaning and rules for every field
 resumen.py             # discrimination check: which fields always return the same value
 consistencia.py        # reproducibility check: runs each video N times, measures stability
 dashboard.py           # Streamlit demo dashboard (UI in Portuguese)
-out_v4/                # sample results: 10 ads processed with prompt_v4 (what the dashboard shows)
-out/                   # sample results from the first version (prompt v1, free-text fields)
+out/                   # sample results: Brazilian ads processed with the current pipeline (what the dashboard shows)
 docs/                  # research, schema provenance, decisions log, architecture
 ```
 
 The **videos are not included** (about 650 MB of third-party content). The JSON results in
-`out_v4/` and `out/` are included, so you can explore the dashboard right after cloning.
+`out/` are included, so you can explore the dashboard right after cloning.
 
 ## Quick start: see the dashboard (no API key needed)
 
@@ -56,7 +54,7 @@ pip install -r requirements-dashboard.txt
 python -m streamlit run dashboard.py
 ```
 
-The dashboard opens at http://localhost:8501 and reads `out_v4/` by default.
+The dashboard opens at http://localhost:8501 and reads `out/` by default.
 
 > **Note:** the **investment, impressions, reach and audience** metrics in the dashboard are
 > **SIMULATED**. They illustrate the end product, which is content crossed with media metrics.
@@ -82,14 +80,11 @@ The dashboard opens at http://localhost:8501 and reads `out_v4/` by default.
        2429440537465806.txt     #   so results can be joined with spend/impressions later)
    ```
 
-4. Run the extraction with the current prompt:
+4. Run the extraction. It writes one JSON per video to `out/`:
 
    ```bash
-   python run.py --prompt prompt_v4.txt --out out_v4
+   python run.py
    ```
-
-   > Always pass `--prompt prompt_v4.txt`. The script's default is still the old `prompt.txt`,
-   > which does not match the v4 schema that `run.py` enforces.
 
    Videos that were already processed are skipped, so you can stop and resume at any time. Use
    `--force` to reprocess everything and `--modelo gemini-2.5-pro` for higher quality. The pro
@@ -98,18 +93,19 @@ The dashboard opens at http://localhost:8501 and reads `out_v4/` by default.
 5. Validate the results:
 
    ```bash
-   python resumen.py out_v4                              # fields that never vary carry no information
-   python consistencia.py --n 5 --videos <folder> --prompt prompt_v4.txt   # stability across runs
+   python resumen.py out                                 # fields that never vary carry no information
+   python consistencia.py --n 5 --videos <folder>       # stability across runs
    ```
 
 ## Methodology rules
 
-- **Never change the prompt in the middle of a run.** Create a new `prompt_vN.txt` and rerun every
-  video into a new output folder. Each JSON records which prompt and model produced it, and whether
-  ad copy was used.
+- **Never change the prompt in the middle of a run.** If you change `prompt.txt` or `schema.py`,
+  reprocess every video (`python run.py --force`) so that all results come from the same version.
+  Previous versions live in the git history. Each JSON records which prompt and model produced it,
+  and whether ad copy was used.
 - `temperature=0` does **not** make Gemini fully deterministic. Only fields that stay stable across
   repeated runs (closed enums and booleans) are safe to aggregate.
-- `schema.py` fixes the *shape* of the output and `prompt_v4.txt` fixes its *meaning*. Keep the two
+- `schema.py` fixes the *shape* of the output and `prompt.txt` fixes its *meaning*. Keep the two
   aligned, and record every schema change in `docs/decisiones.md`.
 
 ## Documentation
@@ -120,7 +116,7 @@ The docs are written in Spanish and Portuguese.
 |---|---|
 | `docs/resumo_executivo.md` | Executive summary (PT) |
 | `docs/arquitetura.md` | Architecture and technical details (PT) |
-| `docs/schema_v3.md` | Field-by-field provenance of the schema (ES) |
+| `docs/schema.md` | Field-by-field provenance of the schema (ES) |
 | `docs/decisiones.md` | Decision log: what changed, why, and the evidence (ES) |
 | `docs/research_codebooks.md` | Synthesis of standard political-ad codebooks (ES) |
 | `docs/research_brasil.md` | Brazilian content-analysis tradition (ES) |

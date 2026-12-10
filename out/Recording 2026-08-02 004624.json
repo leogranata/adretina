@@ -3,33 +3,49 @@
   "_prompt": "prompt.txt",
   "_modelo": "gemini-flash-latest",
   "_con_copy": false,
-  "_fecha": "2026-08-02T01:46:59",
+  "_fecha": "2026-12-10T19:55:02",
   "extraccion": {
-    "tema_principal": "Defesa de Jair Bolsonaro e contestação da utilização de pesquisas para fundamentar prisões",
-    "temas_secundarios": [
-      "Pesquisas de opinião pública",
-      "Acusações de tentativa de golpe de Estado",
-      "Eleições presidenciais"
-    ],
-    "promesas_concretas": [],
-    "promesas_abstractas": [
-      "Reverter o cenário de condenação de Jair Bolsonaro"
-    ],
-    "logros_reivindicados": [
-      "Conversou e prestou apoio às mulheres presas após os atos de 8 de janeiro no presídio Colméia"
-    ],
-    "critica_a_actor": true,
-    "actores_criticados": [
-      "Processo judicial contra Jair Bolsonaro",
-      "Uso de pesquisas de opinião para respaldar decisões judiciais"
-    ],
-    "voces": [
-      "periodista",
-      "candidato"
-    ],
-    "endosos": [],
-    "origen_material": "apropiado",
-    "formato": "clip_tv",
-    "ambito_territorial": "nacional"
+    "ad_summary": "A deputada Júlia Zanatta rebate pergunta em debate na GloboNews afirmando que prisões devem se basear na lei e não em pesquisas, defendendo Jair Bolsonaro.",
+    "ad_tone": "promote",
+    "cnt_fin": "na",
+    "funcao_mensagem": "defesa",
+    "is_negative": true,
+    "tipo_ataque": "politico",
+    "per_ply": "policy_matters",
+    "cap_major_topic": "law_crime_family",
+    "cap_secondary_topic": "government_operations",
+    "f_mention": true,
+    "f_picture": true,
+    "f_narrate": true,
+    "f_camera": false,
+    "o_mention": true,
+    "o_picture": false,
+    "citizen_testimonial": false,
+    "voice": "none",
+    "orador_tipo": "candidato",
+    "genero_orador": "feminino",
+    "coligacao_mencionada": false,
+    "sigla_partido_mencionada": true,
+    "numero_candidato_mostrado": false,
+    "appeal_fear": false,
+    "appeal_enthusiasm": true,
+    "appeal_anger": false,
+    "appeal_pride": false,
+    "appeal_humor": true,
+    "appeal_sadness": false,
+    "music_ominous": false,
+    "music_uplifting": false,
+    "music_sad": false,
+    "material_origin": "mixed",
+    "ad_format": "tv_clip",
+    "contains_promise": false,
+    "contains_past_accomplishment": true,
+    "contains_endorsement": false,
+    "apela_religiao": false,
+    "ancla_lider_nacional": true,
+    "apela_assistencialismo": false,
+    "referencia_regional": true,
+    "geo_scope": "national",
+    "geo_unit": null
   }
 }

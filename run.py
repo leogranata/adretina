@@ -5,7 +5,7 @@ adretina - extraccion de atributos de anuncios politicos con Gemini.
 Uso:
     export GEMINI_API_KEY=...
     python run.py
-    python run.py --prompt prompt_v2.txt --out out_v2
+    python run.py --force          # reprocesa todo
 
 Estructura esperada:
     videos/
@@ -26,7 +26,7 @@ import time
 from pathlib import Path
 
 from google import genai
-from google.genai import types
+from google.genai import errors, types
 
 from schema import Extracao
 
@@ -55,6 +55,42 @@ def esperar_activo(client, archivo, timeout=600):
     return archivo
 
 
+# Errores temporales de la API (sobrecarga / limite de tasa): vale la
+# pena reintentar. Cualquier otro error se propaga de inmediato.
+REINTENTABLES = {429, 500, 503}
+ESPERAS = [15, 30, 60, 120]  # segundos entre intentos
+
+
+def generar_con_reintentos(client, modelo: str, partes):
+    """generate_content con reintentos ante errores temporales.
+
+    Reintenta solo la generacion: el video ya subido se reutiliza.
+    """
+    for intento, espera in enumerate([0] + ESPERAS):
+        if espera:
+            print(f"    reintento {intento}/{len(ESPERAS)} en {espera}s ...",
+                  flush=True)
+            time.sleep(espera)
+        try:
+            return client.models.generate_content(
+                model=modelo,
+                contents=partes,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    response_schema=Extracao,
+                    temperature=0,
+                ),
+            )
+        except errors.APIError as e:
+            # La cuota diaria no se libera en minutos: no tiene sentido esperar.
+            cuota_diaria = "PerDay" in str(e)
+            if (e.code not in REINTENTABLES or cuota_diaria
+                    or intento == len(ESPERAS)):
+                raise
+            print(f"    {e.code} {e.status}: error temporal de la API",
+                  flush=True)
+
+
 def analizar(client, modelo: str, prompt: str, video: Path, copy: str | None):
     subido = client.files.upload(file=video)
     subido = esperar_activo(client, subido)
@@ -64,15 +100,7 @@ def analizar(client, modelo: str, prompt: str, video: Path, copy: str | None):
         partes.append(f"\n\nCopy del anuncio:\n{copy}")
 
     try:
-        resp = client.models.generate_content(
-            model=modelo,
-            contents=partes,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=Extracao,
-                temperature=0,
-            ),
-        )
+        resp = generar_con_reintentos(client, modelo, partes)
         datos = json.loads(resp.text)
         # El modelo a veces envuelve el objeto en una lista [{...}]:
         # lo normalizamos a dict para que la salida sea homogenea.
@@ -132,7 +160,7 @@ def main():
             fallos += 1
             continue
 
-        # Metadata de la corrida, para poder comparar entre versiones
+        # Metadata de la corrida: con qué prompt y modelo se generó
         salida = {
             "_video": video.name,
             "_prompt": args.prompt,

@@ -3,36 +3,49 @@
   "_prompt": "prompt.txt",
   "_modelo": "gemini-flash-latest",
   "_con_copy": false,
-  "_fecha": "2026-08-02T01:44:27",
+  "_fecha": "2026-12-10T19:35:22",
   "extraccion": {
-    "tema_principal": "Reivindicación de la innovación tecnológica, industrial y de salud pública en Brasil",
-    "temas_secundarios": [
-      "Biocombustibles y soberanía energética",
-      "Industria aeronáutica y defensa nacional",
-      "Vacunación y salud pública (Zé Gotinha)"
-    ],
-    "promesas_concretas": [],
-    "promesas_abstractas": [
-      "Producir cazas supersónicos en Brasil para exportar a otros países"
-    ],
-    "logros_reivindicados": [
-      "Creación del programa de biodiesel en 2003",
-      "Demostración en Alemania de que el biocombustible brasileño emite 67% menos gases de efecto invernadero",
-      "Producción del primer caza supersónico en Brasil",
-      "Retorno del personaje Zé Gotinha y recuperación de las campañas de vacunación"
-    ],
-    "critica_a_actor": true,
-    "actores_criticados": [
-      "Gobierno anterior",
-      "Sectores antivacunas"
-    ],
-    "voces": [
-      "candidato",
-      "outro"
-    ],
-    "endosos": [],
-    "origen_material": "original",
-    "formato": "entrevista",
-    "ambito_territorial": "nacional"
+    "ad_summary": "Em entrevista, Lula apresenta amostras de biocombustíveis, maquete de caça militar e o Zé Gotinha, destacando conquistas nacionais e a retomada da vacinação.",
+    "ad_tone": "contrast",
+    "cnt_fin": "finishes_promoting",
+    "funcao_mensagem": "aclamacao",
+    "is_negative": true,
+    "tipo_ataque": "politico",
+    "per_ply": "policy_matters",
+    "cap_major_topic": "energy",
+    "cap_secondary_topic": "health",
+    "f_mention": false,
+    "f_picture": true,
+    "f_narrate": true,
+    "f_camera": false,
+    "o_mention": false,
+    "o_picture": false,
+    "citizen_testimonial": false,
+    "voice": "none",
+    "orador_tipo": "candidato",
+    "genero_orador": "masculino",
+    "coligacao_mencionada": false,
+    "sigla_partido_mencionada": false,
+    "numero_candidato_mostrado": false,
+    "appeal_fear": false,
+    "appeal_enthusiasm": true,
+    "appeal_anger": false,
+    "appeal_pride": true,
+    "appeal_humor": true,
+    "appeal_sadness": false,
+    "music_ominous": false,
+    "music_uplifting": true,
+    "music_sad": false,
+    "material_origin": "appropriated",
+    "ad_format": "interview",
+    "contains_promise": true,
+    "contains_past_accomplishment": true,
+    "contains_endorsement": false,
+    "apela_religiao": false,
+    "ancla_lider_nacional": true,
+    "apela_assistencialismo": false,
+    "referencia_regional": true,
+    "geo_scope": "national",
+    "geo_unit": null
   }
 }

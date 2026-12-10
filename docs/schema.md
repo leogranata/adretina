@@ -1,6 +1,6 @@
-# Schema v3 — procedencia campo por campo
+# Schema — procedencia campo por campo
 
-Cada campo de `prompt_v3.txt` con su fuente exacta, sus valores, su estado
+Cada campo de `prompt.txt` (y `schema.py`) con su fuente exacta, sus valores, su estado
 (canónico / adaptación / extensión) y su fiabilidad conocida. Sirve para
 defender el esquema ante alguien del campo: qué es estándar, qué adaptamos
 y qué inventamos.
@@ -60,12 +60,17 @@ Fuentes citadas (detalle y URLs en `research_codebooks.md`):
 - **Adaptaciones (3):** cap_secondary_topic, citizen_testimonial, ad_format.
 - **Extensiones (5):** material_origin, contains_promise,
   contains_past_accomplishment, contains_endorsement, geo_scope/geo_unit.
+- **Canónicos Brasil (7):** funcao_mensagem, tipo_ataque, orador_tipo,
+  genero_orador, coligacao_mencionada, sigla_partido_mencionada,
+  numero_candidato_mostrado.
+- **Hipótesis a testear (4):** apela_religiao, ancla_lider_nacional,
+  apela_assistencialismo, referencia_regional.
 - **QA (1):** ad_summary.
 
-## Adiciones v4 (Brasil) — `prompt_v4.txt`
+## Campos específicos de Brasil
 
-Agregadas tras el research de Brasil (`research_brasil.md`). El schema actual es
-v3 (arriba) + estas 11. Ver decisiones B1–B4 en `decisiones.md`.
+Agregados a partir del research de Brasil (`research_brasil.md`): 11 campos que
+complementan los de la tabla anterior. Ver decisiones B1–B4 en `decisiones.md`.
 
 | Campo | Fuente | Valores | Estado | Nota |
 |---|---|---|---|---|

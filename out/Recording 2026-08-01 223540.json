@@ -3,34 +3,49 @@
   "_prompt": "prompt.txt",
   "_modelo": "gemini-flash-latest",
   "_con_copy": false,
-  "_fecha": "2026-08-02T01:44:57",
+  "_fecha": "2026-12-10T19:45:44",
   "extraccion": {
-    "tema_principal": "Apoio e governabilidade ao governo de Tarcísio de Freitas no Estado de São Paulo",
-    "temas_secundarios": [
-      "Aprovação de projetos na Assembleia Legislativa de São Paulo (Alesp)",
-      "Trajetória e experiência de André do Prado",
-      "Aprovação popular do governo Tarcísio de Freitas"
-    ],
-    "promesas_concretas": [
-      "Cumprir os 8 anos de mandato como senador se for eleito"
-    ],
-    "promesas_abstractas": [],
-    "logros_reivindicados": [
-      "Aprovação de pautas e projetos nas áreas de educação, saúde, infraestrutura e saneamento básico na Alesp",
-      "Garantia de governabilidade ao governador Tarcísio de Freitas",
-      "Contribuição para o alcance de 60% de aprovação do governo estadual"
-    ],
-    "critica_a_actor": false,
-    "actores_criticados": [],
-    "voces": [
-      "candidato"
-    ],
-    "endosos": [
-      "Bolsonaro",
-      "Tarcísio de Freitas"
-    ],
-    "origen_material": "apropiado",
-    "formato": "clip_tv",
-    "ambito_territorial": "São Paulo"
+    "ad_summary": "André do Prado destaca em entrevista sua atuação como presidente da Alesp para garantir a governabilidade de Tarcísio de Freitas a pedido de Bolsonaro.",
+    "ad_tone": "promote",
+    "cnt_fin": "na",
+    "funcao_mensagem": "aclamacao",
+    "is_negative": false,
+    "tipo_ataque": "none",
+    "per_ply": "both",
+    "cap_major_topic": "government_operations",
+    "cap_secondary_topic": "education",
+    "f_mention": true,
+    "f_picture": true,
+    "f_narrate": true,
+    "f_camera": false,
+    "o_mention": false,
+    "o_picture": false,
+    "citizen_testimonial": false,
+    "voice": "none",
+    "orador_tipo": "candidato",
+    "genero_orador": "masculino",
+    "coligacao_mencionada": false,
+    "sigla_partido_mencionada": true,
+    "numero_candidato_mostrado": false,
+    "appeal_fear": false,
+    "appeal_enthusiasm": true,
+    "appeal_anger": false,
+    "appeal_pride": true,
+    "appeal_humor": false,
+    "appeal_sadness": false,
+    "music_ominous": false,
+    "music_uplifting": false,
+    "music_sad": false,
+    "material_origin": "appropriated",
+    "ad_format": "tv_clip",
+    "contains_promise": true,
+    "contains_past_accomplishment": true,
+    "contains_endorsement": true,
+    "apela_religiao": false,
+    "ancla_lider_nacional": true,
+    "apela_assistencialismo": false,
+    "referencia_regional": true,
+    "geo_scope": "state",
+    "geo_unit": "São Paulo"
   }
 }

@@ -2,7 +2,7 @@
 """
 adretina - painel de demonstração.
 
-Lê os JSON extraídos (out_v4/) e mostra os atributos de forma visual,
+Lê os JSON extraídos (out/) e mostra os atributos de forma visual,
 somando uma camada de DADOS SIMULADOS (investimento, impressões,
 alcance, público) para ilustrar o produto final: conteúdo cruzado com
 métricas de mídia que o mercado já possui ou pode obter.
@@ -197,7 +197,7 @@ st.set_page_config(page_title="adretina — painel", layout="wide",
 
 st.sidebar.title("adretina")
 st.sidebar.caption("Extração estruturada de propaganda política em vídeo")
-pasta = st.sidebar.text_input("Pasta de resultados", "out_v4")
+pasta = st.sidebar.text_input("Pasta de resultados", "out")
 st.sidebar.markdown("---")
 st.sidebar.info(
     "As métricas de **investimento, impressões, alcance e público** são "
@@ -228,7 +228,7 @@ df = carregar(pasta)
 if df.empty:
     st.warning(
         f"Não há JSON em `{pasta}/`. Rode primeiro:\n\n"
-        f"`python run.py --prompt prompt_v4.txt --out {pasta}`"
+        f"`python run.py --out {pasta}`"
     )
     st.stop()
 

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Esquema formal de extraccion (schema v4) como modelo Pydantic.
+Esquema formal de extraccion como modelo Pydantic.
 
 Se pasa como response_schema a Gemini para FORZAR la estructura del
 output: nombres de campo fijos, tipos correctos y valores cerrados
 (enum). Elimina de raiz la deriva de nombres de clave (orator_tipo vs
 orador_tipo), la envoltura en lista ([{...}]) y los valores inventados.
 
-El SIGNIFICADO de cada campo sigue en prompt_v4.txt; este archivo fija
+El SIGNIFICADO de cada campo sigue en prompt.txt; este archivo fija
 solo la FORMA. Ambos deben mantenerse alineados: si agregas/cambias un
 campo en el prompt, cambialo tambien aca (y registralo en
 docs/decisiones.md).
